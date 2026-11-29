@@ -5,7 +5,7 @@ int main(){
 
     int n , data, found=0, i;
     
-    printf("enetr number of the elements you want to enter: ");
+    printf("enter number of the elements you want to enter: ");
     scanf("%d", &n);
     
     int array[n];
