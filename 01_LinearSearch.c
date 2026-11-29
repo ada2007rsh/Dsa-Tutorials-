@@ -1,22 +1,35 @@
 // program to know the concept of linear search in c  for dsa.
 #include<stdio.h>
 
-int linearSearch(int arr [], int size , int element){
-    for(int i = 0;i< size; i++){
-        if(arr[i]==element){
-            return i;
-        }
+int main(){
+
+    int n , data, found=0, i;
+    
+    printf("enetr number of the elements you want to enter: ");
+    scanf("%d", &n);
+    
+    int array[n];
+    
+    printf("enter the elements: ");
+
+    for(i = 0; i < n; i++){
+        scanf("%d", &array[i]);
     }
 
-    return -1;
-}
-int main(){
-    int arr[]={1,3,5,56,4,3,23,5,4,54634,56,34};
-    int size = sizeof(arr)/sizeof(int);
-    int element = 54;
+    printf("enter the element you want to search: ");
+    scanf("%d",&data);
 
-    int searchIndex = linearSearch(arr,size ,element);
-    printf("The element %d was found at index %d \n",element ,searchIndex);
+    for ( i = 0; i < n ; i++){
+        if (array[i] == data){
+            printf("element found at position: %d", i+1);
+            printf("\nelement found at index position: %d",i);
+            found = 1;
+            break;
+        }
+    }
+    if (found == 0){
+        printf("element not found!!");
+    }
 
 
     return 0;
