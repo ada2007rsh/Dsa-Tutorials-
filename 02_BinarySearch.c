@@ -8,7 +8,7 @@ int main(){
     int l = 0, r;
 
     
-    printf("enetr number of element you want to enetr: ");
+    printf("enter number of element you want to enter : ");
     scanf("%d",&n);
     
     int array[n];
@@ -20,7 +20,7 @@ int main(){
 
     r = n - 1;
     
-    printf("enetr the number you want to search: ");
+    printf("enter the number you want to search: ");
     scanf("%d", &data);
     
     for(i = 0; i < n; i++){
