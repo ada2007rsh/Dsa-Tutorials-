@@ -1,171 +1,98 @@
-//program to know about the queue operation
-
+//program to know about the queue operation.
 #include <stdio.h>
 #define MAX 5
 
-int queue[MAX], front = -1, rear = -1;
+int q[MAX], front = -1, rear = -1;
 
-// Function to check whether the queue is empty
-int isEmpty()
-{
-    return front == -1;
-}
-
-// Function to check whether the queue is full
-int isFull()
-{
-    return rear == MAX - 1;
-}
-
-// Function to insert an element into the queue
 void enqueue()
 {
-    int value;
-
-    // Check whether the queue is full
-    if (isFull())
-    {
-        printf("Queue Overflow! Insertion not possible.\n");
-    }
+    int x;
+    if(rear == MAX-1)
+        printf("Queue Overflow");
     else
     {
-        printf("Enter the value to insert: ");
-        scanf("%d", &value);
+        printf("Enter value: ");
+        scanf("%d", &x);
 
-        // Initialize front for the first element
-        if (isEmpty())
+        if(front == -1)
             front = 0;
 
-        // Insert the element at the rear
-        rear++;
-        queue[rear] = value;
-
-        printf("Element inserted successfully.\n");
+        q[++rear] = x;
     }
 }
 
-// Function to delete an element from the queue
 void dequeue()
 {
-    // Check whether the queue is empty
-    if (isEmpty())
-    {
-        printf("Queue Underflow! Deletion not possible.\n");
-    }
+    if(front == -1)
+        printf("Queue Underflow");
     else
     {
-        // Display the deleted element
-        printf("Deleted element: %d\n", queue[front]);
+        printf("Deleted: %d", q[front]);
 
-        // Reset the queue if the last element is removed
-        if (front == rear)
-        {
-            front = -1;
-            rear = -1;
-        }
+        if(front == rear)
+            front = rear = -1;
         else
-        {
-            // Move front to the next element
             front++;
-        }
     }
 }
 
-// Function to display the front element
-void peek()
-{
-    if (isEmpty())
-        printf("Queue is empty.\n");
-    else
-        printf("Front element: %d\n", queue[front]);
-}
-
-// Function to display all queue elements
 void display()
 {
     int i;
-
-    if (isEmpty())
-    {
-        printf("Queue is empty.\n");
-    }
+    if(front == -1)
+        printf("Queue is empty");
     else
     {
-        printf("Queue elements are:\n");
-
-        // Display elements from front to rear
-        for (i = front; i <= rear; i++)
-            printf("%d ", queue[i]);
-
-        printf("\n");
+        for(i = front; i <= rear; i++)
+            printf("%d ", q[i]);
     }
 }
 
 int main()
 {
-    int choice;
+    int ch;
 
-    // Display the menu until Exit is selected
-    while (1)
-    {
-        printf("\n--- QUEUE OPERATIONS ---\n");
-        printf("1. Enqueue\n");
-        printf("2. Dequeue\n");
-        printf("3. Peek\n");
-        printf("4. Display\n");
-        printf("5. Is Empty\n");
-        printf("6. Is Full\n");
-        printf("7. Exit\n");
-        printf("Enter your choice: ");
+    do {
+        printf("\n1.Enqueue\n2.Dequeue\n3.Peek");
+        printf("\n4.Display\n5.Is Empty\n6.Is Full\n7.Exit");
+        printf("\nEnter choice: ");
+        scanf("%d", &ch);
 
-        // Validate the menu input
-        if (scanf("%d", &choice) != 1)
+        switch(ch)
         {
-            printf("Invalid input. Program terminated.\n");
-            break;
-        }
+            case 1: enqueue(); break;
 
-        // Execute the selected operation
-        switch (choice)
-        {
-            case 1:
-                enqueue();
-                break;
-
-            case 2:
-                dequeue();
-                break;
+            case 2: dequeue(); break;
 
             case 3:
-                peek();
+                if(front == -1)
+                    printf("Queue is empty");
+                else
+                    printf("Front: %d", q[front]);
                 break;
 
-            case 4:
-                display();
-                break;
+            case 4: display(); break;
 
             case 5:
-                if (isEmpty())
-                    printf("Queue is empty.\n");
+                if(front == -1)
+                    printf("Queue is empty");
                 else
-                    printf("Queue is not empty.\n");
+                    printf("Queue is not empty");
                 break;
 
             case 6:
-                if (isFull())
-                    printf("Queue is full.\n");
+                if(rear == MAX-1)
+                    printf("Queue is full");
                 else
-                    printf("Queue is not full.\n");
+                    printf("Queue is not full");
                 break;
 
-            case 7:
-                printf("Exiting the program.\n");
-                return 0;
+            case 7: printf("Exit"); break;
 
-            default:
-                printf("Invalid choice! Please try again.\n");
+            default: printf("Invalid choice");
         }
-    }
+
+    } while(ch != 7);
 
     return 0;
 }
