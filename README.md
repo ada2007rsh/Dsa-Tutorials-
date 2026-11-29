@@ -1,366 +1,430 @@
 # DSA Tutorials
 
-A beginner-friendly collection of Data Structures and Algorithms (DSA) programs written in C. This repository demonstrates core concepts with menu-driven and simple console programs that are suitable for C programming practice, laboratory work, revision, and interviews.
+A collection of beginner-friendly Data Structures and Algorithms implemented in C. Each program demonstrates a core concept using console input and menu-driven interactions where applicable.
 
 ## Table of Contents
 
-- [Repository Structure](#repository-structure)
+- [Repository Files](#repository-files)
 - [Topics Covered](#topics-covered)
-- [Prerequisites](#prerequisites)
+- [Requirements](#requirements)
 - [Compile and Run](#compile-and-run)
-- [Program Guide](#program-guide)
-  - [Linear Search](#linear-search)
-  - [Binary Search](#binary-search)
-  - [One-Dimensional Array Operations](#one-dimensional-array-operations)
-  - [Two-Dimensional Array Operations](#two-dimensional-array-operations)
-  - [Stack Operations](#stack-operations)
-  - [Queue Operations](#queue-operations)
+- [Program Documentation](#program-documentation)
+  - [01 - Linear Search](#01---linear-search)
+  - [02 - Binary Search](#02---binary-search)
+  - [03 - 1D Array Operations](#03---1d-array-operations)
+  - [04 - 2D Array Operations](#04---2d-array-operations)
+  - [05 - Stack Operations](#05---stack-operations)
+  - [06 - Linear Queue Operations](#06---linear-queue-operations)
+  - [07 - Singly Linked List](#07---singly-linked-list)
+  - [08 - Binary Tree](#08---binary-tree)
+  - [09 - Depth-First Search](#09---depth-first-search)
+- [Function Reference](#function-reference)
 - [Complexity Summary](#complexity-summary)
-- [Input and Position Rules](#input-and-position-rules)
-- [Important Implementation Notes](#important-implementation-notes)
+- [Input and Index Rules](#input-and-index-rules)
+- [Limitations](#limitations)
 - [Learning Path](#learning-path)
-- [Contributing](#contributing)
 
-## Repository Structure
+## Repository Files
 
-| File | Description |
+| File | Concept |
 |---|---|
-| [01_LinearSearch.c](01_LinearSearch.c) | Searches for a value by checking each array element from left to right |
-| [02_BinarySearch.c](02_BinarySearch.c) | Searches for a value in an array using the divide-and-conquer approach |
-| [03_1dArrayOperation.c](03_1dArrayOperation.c) | Menu-driven display, insertion, deletion, and linear search for a 1D array |
-| [04_2dArrayOperation.c](04_2dArrayOperation.c) | Menu-driven display, insertion, deletion, search, and update for a 2D array |
-| [05_StacksOperation.c](05_StacksOperation.c) | Menu-driven array implementation of a stack |
-| [06_QueueOperation.c](06_QueueOperation.c) | Menu-driven array implementation of a linear queue |
-| `*.exe` | Precompiled Windows executables corresponding to selected C programs |
+| [01_LinearSearch.c](01_LinearSearch.c) | Sequential search in an array |
+| [02_BinarySearch.c](02_BinarySearch.c) | Divide-and-conquer search in a sorted array |
+| [03_1dArrayOperation.c](03_1dArrayOperation.c) | 1D array display, insertion, deletion, and search |
+| [04_2dArrayOperation.c](04_2dArrayOperation.c) | 2D array display, insertion, deletion, search, and update |
+| [05_StacksOperation.c](05_StacksOperation.c) | Array-based stack with overflow and underflow checks |
+| [06_QueueOperation.c](06_QueueOperation.c) | Array-based linear queue |
+| [07_SinglyLinkedList.c](07_SinglyLinkedList.c) | Linked list insertion, deletion, and display |
+| [08_BinaryTree.c](08_BinaryTree.c) | Recursive binary-tree creation and traversal |
+| [09_DepthFirstSearch.c](09_DepthFirstSearch.c) | DFS for an undirected graph using an adjacency list |
+| `*.exe` | Existing Windows executables for selected source programs |
 
-The `.exe` files are platform-specific and may not work on Linux or macOS. It is recommended to compile the `.c` source files on the current system.
+The executable files are platform-specific. Compile the `.c` files instead of relying on the included executables on a different operating system.
 
 ## Topics Covered
 
-- Arrays and multidimensional arrays
-- Linear search
-- Binary search
-- Array insertion and deletion
-- Element search and update
-- Stack operations using LIFO
-- Linear queue operations using FIFO
+- Arrays and 2D arrays
+- Linear and binary search
+- Stack and queue operations
+- Singly linked lists
+- Binary trees
+- Graph representation with adjacency lists
+- Depth-first graph traversal
+- Recursion
+- Dynamic memory allocation
 - Overflow and underflow conditions
-- Menu-driven console programs
-- Basic C input, validation, functions, and control structures
+- 1-based and 0-based indexing
 
-## Prerequisites
+## Requirements
 
 - A C compiler such as GCC, Clang, or MinGW
-- A command line or terminal
-- Basic knowledge of C variables, arrays, loops, functions, `scanf`, `printf`, and `switch`
-- On Windows, PowerShell or Command Prompt
-- On Linux or macOS, GCC or Clang
+- A terminal or command prompt
+- Basic familiarity with arrays, loops, pointers, structures, functions, `scanf`, and `printf`
 
-Check whether GCC is installed:
+Check GCC:
 
-```bash
+```powershell
 gcc --version
 ```
 
 ## Compile and Run
 
-Clone the repository:
-
-```bash
-git clone https://github.com/ada2007rsh/Dsa-Tutorials-.git
-cd Dsa-Tutorials-
-```
-
 ### Windows
 
-Using GCC or MinGW:
-
 ```powershell
-gcc 01_LinearSearch.c -o 01_LinearSearch.exe
-.\01_LinearSearch.exe
-```
+cd Dsa-Tutorials-
 
-Compile and run every program from PowerShell:
-
-```powershell
 gcc 01_LinearSearch.c -o 01_LinearSearch.exe
 gcc 02_BinarySearch.c -o 02_BinarySearch.exe
 gcc 03_1dArrayOperation.c -o 03_1dArrayOperation.exe
 gcc 04_2dArrayOperation.c -o 04_2dArrayOperation.exe
 gcc 05_StacksOperation.c -o 05_StacksOperation.exe
 gcc 06_QueueOperation.c -o 06_QueueOperation.exe
+gcc 07_SinglyLinkedList.c -o 07_SinglyLinkedList.exe
+gcc 08_BinaryTree.c -o 08_BinaryTree.exe
+gcc 09_DepthFirstSearch.c -o 09_DepthFirstSearch.exe
 
-.\01_LinearSearch.exe
-.\02_BinarySearch.exe
-.\03_1dArrayOperation.exe
-.\04_2dArrayOperation.exe
 .\05_StacksOperation.exe
-.\06_QueueOperation.exe
 ```
+
+Replace the source and executable names to run another program.
 
 ### Linux and macOS
 
 ```bash
-gcc 03_1dArrayOperation.c -o 01d_array_operations
-./01d_array_operations
+gcc 07_SinglyLinkedList.c -o singly_linked_list
+./singly_linked_list
 ```
 
-Repeat the compilation by replacing the source and output names for each program.
+For warning-enabled compilation:
 
-## Program Guide
+```bash
+gcc -Wall -Wextra -pedantic 09_DepthFirstSearch.c -o depth_first_search
+```
 
-### Linear Search
+## Program Documentation
+
+### 01 - Linear Search
 
 **Source:** [01_LinearSearch.c](01_LinearSearch.c)
 
-The program:
+The program asks for:
 
-1. Reads the number of elements.
-2. Creates a variable-length 1D array.
-3. Reads the array values.
-4. Reads the value to search.
-5. Checks each element sequentially.
-6. Prints the 1-based position and 0-based index when found.
-7. Prints `element not found!!` when the value is absent.
+1. Number of array elements.
+2. Array elements.
+3. Value to search.
+
+It scans from index `0` to `n-1`. The first matching element is displayed as:
+
+- A 1-based position.
+- A 0-based array index.
+
+If no match is found, it prints `element not found!!`.
 
 Example:
 
 ```text
-Input array: 10 20 30 40
-Search value: 30
+Array: 10 20 30 40
+Search: 30
 Position: 3
 Index: 2
 ```
 
-**Characteristics**
+**Time complexity:** `O(n)` worst and average case; `O(1)` best case.  
+**Space complexity:** `O(n)` because this implementation uses a variable-length array, with `O(1)` extra search space.
 
-- Works on sorted or unsorted arrays.
-- Stops as soon as the first match is found.
-- Time complexity: `O(n)` in the worst case.
-- Space complexity: `O(1)` for the search operation.
-
-### Binary Search
+### 02 - Binary Search
 
 **Source:** [02_BinarySearch.c](02_BinarySearch.c)
 
-The program calculates the middle index, compares the middle value with the search key, and repeatedly searches only the left or right half.
+The program reads:
 
-Required conditions:
+1. Number of elements.
+2. Ascending-sorted integer elements.
+3. Element to find.
 
-- The array must be sorted in ascending order.
-- The search value must be an integer.
+It repeatedly calculates `mid = (left + right) / 2`:
 
-The program reports the zero-based index of a matching element. For a value at position 3 in the array, the displayed index is `2`.
+- If `array[mid]` equals the search value, it prints `mid`.
+- If `array[mid]` is smaller, the search continues in the right half.
+- If `array[mid]` is larger, the search continues in the left half.
 
-**Characteristics**
+The displayed result is a 0-based array index. The program prints `element not found` for an absent value.
 
-- Much faster than linear search for large sorted arrays.
-- Time complexity: `O(log n)`.
-- Space complexity: `O(1)` in this implementation.
-- It is not guaranteed to find the correct result if the input array is unsorted.
+**Requirement:** The input array must be sorted in ascending order. The program does not sort or validate the array.
 
-### One-Dimensional Array Operations
+**Time complexity:** `O(log n)`.  
+**Space complexity:** `O(n)` for the array plus `O(1)` extra space for the iterative implementation.
+
+### 03 - 1D Array Operations
 
 **Source:** [03_1dArrayOperation.c](03_1dArrayOperation.c)
 
-This menu-driven program supports:
+The program has a fixed maximum capacity of 100 elements. It first reads the initial size and values, then displays a menu.
 
-- **Display:** prints all stored elements.
-- **Insert:** inserts a value at a 1-based position and shifts later elements right.
-- **Delete:** removes an element at a 1-based position and shifts later elements left.
-- **Search:** finds the first matching value.
-- **Exit:** stops the program.
+| Choice | Operation | Behavior |
+|---|---|---|
+| 1 | Display | Prints every element from index `0` to `n-1` |
+| 2 | Insert | Enters a 1-based position and value; shifts elements right |
+| 3 | Delete | Deletes a 1-based position; shifts later elements left |
+| 4 | Search | Finds the first occurrence and prints its 1-based position |
+| 5 | Exit | Stops the program |
 
-The array has a fixed maximum size of `100`.
-
-Example insertion:
+Insertion example:
 
 ```text
-Array: 10 20 40
+Before: 10 20 40
 Insert 30 at position 3
-Result: 10 20 30 40
+After:  10 20 30 40
 ```
 
-Example deletion:
+Deletion example:
 
 ```text
-Array: 10 20 30 40
+Before: 10 20 30 40
 Delete position 2
-Result: 10 30 40
+After:  10 30 40
 ```
 
-**Menu positions**
+The implementation does not validate initial size, position range, or array overflow.
 
-```text
-1. Display
-2. Insert
-3. Delete
-4. Search
-5. Exit
-```
-
-### Two-Dimensional Array Operations
+### 04 - 2D Array Operations
 
 **Source:** [04_2dArrayOperation.c](04_2dArrayOperation.c)
 
-This program creates a maximum `10 x 10` integer array and provides:
+The program creates an integer array of at most `10 x 10` and reads `r` rows and `c` columns.
 
-- **Display:** prints elements in rows and columns.
-- **Insert:** writes a value at a valid zero-based row and column.
-- **Delete:** replaces an element with `0`.
-- **Search:** prints every matching row and column position.
-- **Update:** replaces an existing element with a new value.
-- **Exit:** stops the program.
+| Choice | Operation | Behavior |
+|---|---|---|
+| 1 | Display | Prints the matrix in row-major format |
+| 2 | Insert | Writes a value to a valid 0-based row and column |
+| 3 | Delete | Replaces a valid cell with `0` |
+| 4 | Search | Prints every matching 0-based row and column |
+| 5 | Update | Replaces an existing cell value |
+| 6 | Exit | Stops the program |
 
-Rows and columns are:
+The `insert` and `delete` operations do not shift surrounding cells. Deletion removes the value conceptually by storing `0`; it does not remove a row or column.
 
-- Entered at zero-based positions in the menu operations.
-- Limited to indices `0` through `r - 1` and `0` through `c - 1`.
-- Not shifted during insertion or deletion because the 2D array has fixed dimensions.
+Valid row indices are `0` through `r-1`, and valid column indices are `0` through `c-1`.
+
+### 05 - Stack Operations
+
+**Source:** [05_StacksOperation.c](05_StacksOperation.c)
+
+This is an array-based stack implementing **Last-In, First-Out (LIFO)**.
+
+- Global array capacity: `4`
+- Macro: `MAX`
+- Empty state: `top == -1`
+- Full state: `top == MAX - 1`
+
+| Choice | Function | Behavior |
+|---|---|---|
+| 1 | `push()` | Inserts a value at the top |
+| 2 | `pop()` | Removes and prints the top value |
+| 3 | `peek()` | Displays the top value without removal |
+| 4 | `display()` | Prints values from top to bottom |
+| 5 | `isEmpty()` | Reports whether the stack is empty |
+| 6 | `isFull()` | Reports whether the stack is full |
+| 7 | `main()` exit branch | Stops the program |
+
+**Overflow:** pushing when the stack is full.  
+**Underflow:** popping or peeking an empty stack.
+
+### 06 - Linear Queue Operations
+
+**Source:** [06_QueueOperation.c](06_QueueOperation.c)
+
+This is an array-based linear queue implementing **First-In, First-Out (FIFO)**.
+
+- Array capacity: `5`
+- Macro: `MAX`
+- Empty state: `front == -1`
+- Initial state: `front = -1`, `rear = -1`
+
+| Choice | Function | Behavior |
+|---|---|---|
+| 1 | `enqueue()` | Inserts a value at `rear` |
+| 2 | `dequeue()` | Removes and prints the front value |
+| 3 | Inline code | Displays the front value without removal |
+| 4 | `display()` | Prints values from front to rear |
+| 5 | Inline code | Reports whether the queue is empty |
+| 6 | Inline code | Reports whether `rear` reached the final index |
+| 7 | Inline code | Stops the program |
+
+**Overflow:** `rear == MAX - 1`.  
+**Underflow:** dequeue or peek when `front == -1`.
+
+After the last element is removed, `front` and `rear` return to `-1`. This is a linear queue, so it cannot reuse deleted positions before `front`; it requires the queue to become empty before full reuse of the array.
+
+### 07 - Singly Linked List
+
+**Source:** [07_SinglyLinkedList.c](07_SinglyLinkedList.c)
+
+The program stores integers in dynamically allocated nodes:
+
+```c
+struct node {
+    int data;
+    struct node *next;
+};
+```
+
+`head` points to the first node and is `NULL` for an empty list.
+
+| Choice | Function | Behavior |
+|---|---|---|
+| 1 | `insert()` | Allocates a node and inserts it at a 1-based position |
+| 2 | `delete()` | Frees a node at a 1-based position |
+| 3 | `display()` | Prints `data ->` links and ends with `NULL` |
+| 4 | Exit | Stops the program |
+
+Insertion at position `1` becomes the new head. Invalid positions are detected during traversal and print `Invalid position`. The deleted node memory is released with `free`.
+
+**Time complexity:** insertion/deletion at head `O(1)`; insertion/deletion at an arbitrary position `O(n)`; display `O(n)`.
+
+### 08 - Binary Tree
+
+**Source:** [08_BinaryTree.c](08_BinaryTree.c)
+
+The program creates a binary tree recursively. Each node contains:
+
+```c
+struct Node {
+    int data;
+    struct Node *left;
+    struct Node *right;
+};
+```
+
+The user enters node values in preorder-like construction format. Entering `-1` returns `NULL` and creates no node.
+
+| Function | Purpose |
+|---|---|
+| `createNode(value)` | Allocates and initializes a node |
+| `createTree()` | Recursively reads and creates left and right subtrees |
+| `preorder(root)` | Visits root, left subtree, then right subtree |
+| `inorder(root)` | Visits left subtree, root, then right subtree |
+| `postorder(root)` | Visits left subtree, right subtree, then root |
+
+After construction, the program prints all three traversals. Example order for a root `10` with left child `20` and right child `30`:
+
+```text
+Preorder:  10 20 30
+Inorder:   20 10 30
+Postorder: 20 30 10
+```
+
+Memory allocation failure prints `Memory allocation failed!` and exits.
+
+**Time complexity:** creation and every traversal visit each node once, so `O(n)` for `n` nodes.  
+**Auxiliary recursion space:** `O(h)`, where `h` is the tree height.
+
+### 09 - Depth-First Search
+
+**Source:** [09_DepthFirstSearch.c](09_DepthFirstSearch.c)
+
+The program reads:
+
+1. Number of vertices.
+2. Number of edges.
+3. Edge pairs.
+4. Starting vertex.
+
+It represents the graph as an array of linked adjacency lists. For each undirected edge `(u, v)`, `addEdge` inserts `v` into `adj[u]` and `u` into `adj[v]`.
+
+| Function | Purpose |
+|---|---|
+| `addEdge(adj, u, v)` | Allocates and adds one directed adjacency-list edge |
+| `DFS(adj, v, visited)` | Marks a vertex, prints it, and recursively visits unvisited neighbors |
+
+The `visited` array prevents repeated visits and infinite recursion in cycles.
 
 Example:
 
 ```text
-Array dimensions: 2 x 3
-Matrix:
-1 2 3
-4 5 6
-
-Update position (1, 2) to 9
-Matrix:
-1 2 3
-4 5 9
+Vertices: 4
+Edges: 0 1, 0 2, 1 3
+Start: 0
+DFS: 0 2 1 3
 ```
 
-### Stack Operations
+The actual neighbor order depends on each edge's linked-list insertion order and may differ from this example.
 
-**Source:** [05_StacksOperation.c](05_StacksOperation.c)
+**Time complexity:** `O(V + E)` for `V` vertices and `E` edges.  
+**Auxiliary space:** `O(V)` for visited storage plus recursion stack.
 
-A stack follows **Last-In, First-Out (LIFO)**. The last value pushed is the first value popped.
+## Function Reference
 
-The program uses:
-
-- A fixed array of size `4`.
-- `top = -1` for an empty stack.
-- `top = MAX - 1` for a full stack.
-
-Available operations:
-
-| Choice | Operation | Description |
+| File | Functions | Primary purpose |
 |---|---|---|
-| 1 | Push | Inserts a value at the top |
-| 2 | Pop | Removes the top value |
-| 3 | Peek | Displays the top value without removing it |
-| 4 | Display | Prints values from top to bottom |
-| 5 | Check Empty | Reports whether the stack is empty |
-| 6 | Check Full | Reports whether the stack is full |
-| 7 | Exit | Ends the program |
+| [05_StacksOperation.c](05_StacksOperation.c) | `push`, `pop`, `peek`, `display`, `isEmpty`, `isFull`, `main` | Manage and inspect a fixed array stack |
+| [06_QueueOperation.c](06_QueueOperation.c) | `enqueue`, `dequeue`, `display`, `main` | Manage and inspect a fixed linear queue |
+| [07_SinglyLinkedList.c](07_SinglyLinkedList.c) | `insert`, `delete`, `display`, `main` | Dynamically manage singly linked nodes |
+| [08_BinaryTree.c](08_BinaryTree.c) | `createNode`, `createTree`, `preorder`, `inorder`, `postorder`, `main` | Build and recursively traverse a binary tree |
+| [09_DepthFirstSearch.c](09_DepthFirstSearch.c) | `addEdge`, `DFS`, `main` | Build an undirected adjacency list and traverse it |
 
-Stack boundary conditions:
-
-- **Overflow:** occurs when pushing while `top == MAX - 1`.
-- **Underflow:** occurs when popping or peeking an empty stack.
-
-### Queue Operations
-
-**Source:** [06_QueueOperation.c](06_QueueOperation.c)
-
-A queue follows **First-In, First-Out (FIFO)**. The first value inserted is the first value removed.
-
-The program uses:
-
-- A fixed linear queue of size `5`.
-- `front` to track removal.
-- `rear` to track insertion.
-- `front = rear = -1` when the queue is empty.
-
-Available operations:
-
-| Choice | Operation | Description |
-|---|---|---|
-| 1 | Enqueue | Inserts a value at the rear |
-| 2 | Dequeue | Removes a value from the front |
-| 3 | Peek | Displays the front value |
-| 4 | Display | Prints values from front to rear |
-| 5 | Is Empty | Reports whether the queue is empty |
-| 6 | Is Full | Reports whether the queue is full |
-| 7 | Exit | Ends the program |
-
-Queue boundary conditions:
-
-- **Overflow:** occurs when `rear == MAX - 1`.
-- **Underflow:** occurs when the queue is empty.
-
-This implementation is a linear queue, not a circular queue. It cannot reuse free positions before the current `front` until the queue is emptied.
+The linear-search, binary-search, and array menu programs implement their operations directly in `main`; they do not define separate operation functions.
 
 ## Complexity Summary
 
-| Operation or Program | Time Complexity |
-|---|---|
-| Linear search — average/worst case | `O(n)` |
-| Binary search — worst case | `O(log n)` |
-| 1D display | `O(n)` |
-| 1D insertion/deletion at a position | `O(n)` because elements shift |
-| 1D linear search | `O(n)` |
-| 2D display/search | `O(r × c)` |
-| 2D insert/delete/update | `O(1)` at an already valid position |
-| Stack push/pop/peek/display | `O(1)` / `O(1)` / `O(1)` / `O(n)` |
-| Queue enqueue/dequeue/peek/display | `O(1)` / `O(1)` / `O(1)` / `O(n)` |
+| Operation or Program | Time Complexity | Auxiliary/Extra Space |
+|---|---:|---:|
+| Linear search | `O(n)` worst case | `O(1)` search space |
+| Binary search | `O(log n)` | `O(1)` |
+| 1D display/search | `O(n)` | `O(1)` |
+| 1D insertion/deletion | `O(n)` because elements shift | `O(1)` |
+| 2D display/search | `O(r × c)` | `O(1)` |
+| 2D insert/delete/update | `O(1)` per valid cell | `O(1)` |
+| Stack push/pop/peek | `O(1)` | `O(1)` |
+| Stack display | `O(n)` | `O(1)` |
+| Queue enqueue/dequeue/peek | `O(1)` | `O(1)` |
+| Queue display | `O(n)` | `O(1)` |
+| Singly linked list insertion/deletion | `O(1)` at head, `O(n)` elsewhere | `O(1)` |
+| Singly linked list display | `O(n)` | `O(1)` |
+| Binary tree create/traverse | `O(n)` | `O(h)` recursion stack |
+| DFS traversal | `O(V + E)` | `O(V)` |
 
-## Input and Position Rules
+## Input and Index Rules
 
-- Enter integers only for the menu choices and data values.
-- Array insertion and deletion in `03_1dArrayOperation.c` use 1-based positions.
-- Search results in `03_1dArrayOperation.c` use 1-based positions.
-- Array indices in `01_LinearSearch.c`, `02_BinarySearch.c`, and `04_2dArrayOperation.c` are 0-based.
-- The linear search prints both 1-based position and 0-based index.
-- The binary search prints 0-based index and requires a sorted ascending array.
-- Invalid 2D positions, 1D positions, and menu choices are rejected or ignored as designed.
-- For the 2D array, deletion means setting the target cell to `0`; it does not remove its row or column.
+- Enter integer menu choices and integer data unless a program explicitly says otherwise.
+- Linear search reports both 1-based position and 0-based index.
+- Binary search and 2D operations use 0-based indices.
+- Singly linked-list and 1D insertion/deletion positions are 1-based.
+- Binary-tree `-1` means no child or no node.
+- In 2D search, every matching cell is printed.
+- In 2D deletion, the target is set to `0`.
+- For DFS, enter vertex numbers within `0` through `n-1`.
 
-## Important Implementation Notes
+## Limitations
 
-- `03_1dArrayOperation.c` limits the array to 100 elements.
-- `04_2dArrayOperation.c` limits the dimensions to `10 x 10`.
-- `05_StacksOperation.c` has a fixed stack capacity of 4.
-- `06_QueueOperation.c` has a fixed queue capacity of 5.
-- The stack and queue implementations use global arrays and `front`, `rear`, or `top` variables.
-- The queue is linear and will report overflow if its rear reaches the maximum index, even if space may exist before the front.
-- Binary search assumes ascending sorted input; the source program does not sort or validate the array.
-- Compiling with warnings enabled is recommended:
-
-```bash
-gcc -Wall -Wextra -pedantic 06_QueueOperation.c -o queue
-```
+- Most programs contain minimal or no input validation.
+- The 1D array capacity is 100; the initial size is not checked against this limit.
+- 1D insertion/deletion positions and overflow conditions may cause invalid memory access.
+- The 2D array dimensions must be between `1` and `10`.
+- The stack capacity is fixed at 4.
+- The linear queue capacity is fixed at 5 and cannot reuse freed positions until fully empty.
+- Binary search requires sorted ascending input.
+- Singly linked-list insertion checks for an invalid traversal position, but deletion has no `malloc` failure or general list-safety validation.
+- The binary tree does not provide an explicit `free` function for tree memory.
+- DFS supports at most 10 vertices through fixed arrays `adj[10]` and `visited[10]`; edge and starting-vertex values are not validated.
+- The DFS graph is treated as undirected because both directions are added for every edge.
+- Existing `.exe` files may be stale and should be regenerated from the source.
 
 ## Learning Path
 
-For a structured understanding, study the programs in this order:
-
-1. [01_LinearSearch.c](01_LinearSearch.c) - sequential searching
-2. [02_BinarySearch.c](02_BinarySearch.c) - logarithmic searching
-3. [03_1dArrayOperation.c](03_1dArrayOperation.c) - 1D storage and shifting
-4. [04_2dArrayOperation.c](04_2dArrayOperation.c) - row and column indexing
-5. [05_StacksOperation.c](05_StacksOperation.c) - LIFO behavior
-6. [06_QueueOperation.c](06_QueueOperation.c) - FIFO behavior
+1. Study linear search before binary search.
+2. Learn 1D array shifting before 2D fixed-array operations.
+3. Understand stack overflow and underflow before queue operations.
+4. Compare the linked list's dynamic nodes with fixed-capacity arrays.
+5. Build the binary tree recursively and compare preorder, inorder, and postorder.
+6. Learn adjacency-list construction before DFS.
 
 Suggested practice:
 
-- Compare linear and binary search with ordered and unordered data.
-- Count shifts during 1D insertion and deletion.
-- Add duplicate-element behavior to array search programs.
-- Convert the linear queue into a circular queue.
-- Change stack and queue capacities and test overflow and underflow.
-- Add complete input validation for menu and boundary cases.
-- Rewrite the programs using structures or dynamic memory allocation.
-
-## Contributing
-
-Contributions are welcome. You can contribute by:
-
-1. Forking the repository.
-2. Creating a separate feature branch.
-3. Improving code readability or input validation.
-4. Adding related DSA examples.
-5. Testing the program on GCC or another C compiler.
-6. Submitting a clear pull request describing the change.
+- Add complete input and boundary validation.
+- Convert the linear queue to a circular queue.
+- Add search by value to the singly linked list.
+- Implement iterative tree traversals.
+- Add a post-traversal tree-memory cleanup function.
+- Validate DFS vertex ranges.
